@@ -1,0 +1,95 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MainHeader from "@components/Header/MainHeader.astro";
+import MainTalk from "@sections/MainTalk.astro";
+import MainContact from "@sections/MainContact.astro";
+import CTA from "@components/CTA/CTA.astro";
+import { getBookPage } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const permalink = url.href;
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+const id = lang === "en" ? "book" : "knyga";
+const book = await getBookPage();
+
+const imageUrl = book.imageUrl;
+const imageAltText = book.imageAltText;
+const headingText = book.title;
+const headingBody = book.contentHtml;
+const description = "[object Object],[object Object],[object Object]";
+const ctaText = book.ctaText;
+const ctaUrl = book.ctaUrl;
+---
+
+<BaseLayout {lang} title={headingText} description={description} {permalink}>
+	<MainHeader />
+	<section {id}>
+		<div class="book-wrapper">
+			<article class="grid-wrapper">
+				<div class="image-wrapper">
+					<img
+						src={imageUrl}
+						width={400}
+						height={600}
+						alt={imageAltText}
+						loading="lazy"
+						decoding="async"
+					/>
+				</div>
+				<div class="text-wrapper">
+					<h3>{headingText}</h3>
+					<p>
+						<Fragment set:html={headingBody} />
+					</p>
+					<CTA ctaUrl={ctaUrl} ctaCopy={ctaText} />
+				</div>
+			</article>
+		</div>
+	</section>
+	<MainTalk />
+	<MainContact />
+</BaseLayout>
+
+<style>
+	section {
+		padding: 4em 0;
+		background-color: var(--color-background);
+	}
+
+	.book-wrapper {
+		max-width: 85%;
+		margin: auto;
+	}
+
+	.grid-wrapper {
+		display: grid;
+		gap: 1em;
+		align-items: center;
+	}
+
+	@media (min-width: 768px) {
+		.grid-wrapper {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	.image-wrapper {
+		display: flex;
+		justify-content: center;
+	}
+
+	img {
+		width: 100%;
+		max-width: 400px;
+		display: block;
+		box-shadow: 0px 5px 10px 0px rgba(192, 110, 82, 0.5);
+	}
+
+	.text-wrapper {
+		max-width: 450px;
+	}
+
+	.text-wrapper > * {
+		margin: 1em 0;
+	}
+</style>

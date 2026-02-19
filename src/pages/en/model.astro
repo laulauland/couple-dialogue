@@ -1,0 +1,13 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import { getModelPage } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+const modelPage = await getModelPage(lang);
+const title = modelPage.title;
+const description = modelPage.description;
+const content = modelPage.contentHtml;
+---
+
+<ServiceLayout {lang} {title} {description} {content} />

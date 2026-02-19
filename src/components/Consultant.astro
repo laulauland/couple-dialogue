@@ -1,0 +1,56 @@
+---
+import CTA from "./CTA/CTA.astro";
+
+const { imageUrl, imageAltText, imageMetadata, name, shortBio, slug, copy } = Astro.props;
+const { width, height } = imageMetadata;
+---
+
+<article>
+	<div class="image-wrapper">
+		<img src={imageUrl} width={width} height={height} alt={imageAltText} loading="lazy" decoding="async" />
+	</div>
+	<div class="text-wrapper">
+		<h3>{name}</h3>
+		<p>{shortBio}</p>
+		<CTA ctaUrl={slug} ctaCopy={copy} />
+	</div>
+</article>
+
+<style>
+	article {
+		align-items: center;
+		display: grid;
+		gap: 1em;
+	}
+
+	@media (min-width: 768px) {
+		article {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	article > h3 {
+		margin: 0;
+	}
+
+	.image-wrapper {
+		display: flex;
+		justify-content: center;
+	}
+
+	img {
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		object-fit: cover;
+		display: block;
+	}
+
+	.text-wrapper {
+		max-width: 400px;
+	}
+
+	.text-wrapper > * {
+		margin: 1em 0;
+	}
+</style>

@@ -1,0 +1,66 @@
+---
+import Consultant from "@components/Consultant.astro";
+import { getConsultants } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+const consultants = await getConsultants(lang);
+
+const cta = {
+	copy: lang === "en" ? "Read more" : "Daugiau",
+};
+
+const id = lang === "en" ? "consultants" : "konsultantai";
+---
+
+<section id={id}>
+	<div class="konsultantai-wrapper">
+		<div class="konsultantai">
+			<div class="grid-wrapper">
+				{
+					consultants.map((consultant) => (
+						<Consultant
+							imageUrl={consultant.imageUrl}
+							imageAltText={consultant.imageAltText}
+							imageMetadata={consultant.imageMetadata}
+							name={consultant.name?.[lang]}
+							shortBio={consultant.shortBio}
+							slug={consultant.slug}
+							copy={cta.copy}
+						/>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	section {
+		padding: 4em 0;
+		background-color: var(--color-background-accent);
+	}
+
+	.title-wrapper {
+		text-align: center;
+	}
+
+	.konsultantai-wrapper {
+		max-width: 85%;
+		margin: auto;
+	}
+
+	.konsultantai-wrapper > h2 {
+		margin-bottom: 0;
+	}
+
+	.konsultantai {
+		display: grid;
+		gap: 4em;
+	}
+
+	.grid-wrapper {
+		display: grid;
+		gap: 2em;
+	}
+</style>

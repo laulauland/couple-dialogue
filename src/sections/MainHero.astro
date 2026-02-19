@@ -1,0 +1,106 @@
+---
+import HeroCTA from "@components/CTA/HeroCTA.astro";
+import { getHomePage } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+const heroContent = await getHomePage(lang);
+
+const heroTitle = heroContent.heroTitle;
+const heroDescription = heroContent.heroDescription;
+
+const allHeroCTA = {
+	en: {
+		copy: "Let's talk",
+		slug: "lets-talk",
+	},
+	lt: {
+		copy: "Pasikalbėkime",
+		slug: "pasikalbėkime",
+	},
+};
+
+const heroCTA = allHeroCTA[lang];
+const heroimageAlt = heroContent.heroImageAlt;
+---
+
+<section id={lang == "en" ? "therapy" : "terapija"} class="poru-container">
+	<div class="poru-wrapper">
+		<div class="poru">
+			<div class="hero-text">
+				<h1>{heroTitle}</h1>
+				<div class="description">
+					<p class="text-primary">{heroDescription}</p>
+				</div>
+				<HeroCTA {heroCTA} />
+			</div>
+			<div class="hero-image">
+				<img src="/hero.png" alt={heroimageAlt} />
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	section {
+		align-items: center;
+		padding: 2em 0;
+	}
+
+	.poru-wrapper {
+		max-width: 85%;
+		margin: auto;
+	}
+
+	.poru {
+		display: grid;
+		gap: 4em;
+	}
+
+	.hero-text {
+		max-width: 30em;
+		margin: auto;
+		order: 2;
+		text-align: center;
+	}
+
+	.hero-text > * :not(h1) {
+		margin: 1em 0;
+	}
+
+	@media (min-width: 768px) {
+		.poru-wrapper {
+			justify-content: center;
+		}
+
+		.poru {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.hero-text {
+			order: 1;
+			text-align: left;
+		}
+
+		.hero-image {
+			order: 2;
+		}
+	}
+
+	h1 {
+		line-height: 1.2em;
+	}
+
+	.hero-image {
+		display: flex;
+		justify-content: center;
+		order: 1;
+	}
+
+	img {
+		max-width: 25em;
+		width: 90%;
+		object-fit: cover;
+		border-radius: 2px;
+	}
+</style>

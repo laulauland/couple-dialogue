@@ -1,0 +1,12 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"env": {
+		"browser": true,
+		"es2021": true
+	},
+	"ignorePatterns": [
+		"dist/**",
+		"public/assets/js/grained.min.js",
+		"src/env.d.ts"
+	]
+}

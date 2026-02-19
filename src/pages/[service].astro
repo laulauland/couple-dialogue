@@ -1,0 +1,43 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import { getServicePage, getServices } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const permalink = url.href;
+
+export async function getStaticPaths() {
+	const lang = "lt";
+	const services = await getServices(lang);
+
+	return Promise.all(
+		services.map(async (service) => {
+			const page = await getServicePage(lang, service.slug);
+			return {
+				params: {
+					service: page.slug,
+				},
+				props: {
+					lang,
+					title: page.title,
+					description: page.truncatedBlurb,
+					content: page.contentHtml,
+					kainos_prierasas: page.priceBlurbHtml,
+					price: page.price,
+				},
+			};
+		}),
+	);
+}
+
+const { lang, title, description, content, kainos_prierasas, price } = Astro.props;
+---
+
+<ServiceLayout
+	{lang}
+	{title}
+	{description}
+	{content}
+	{price}
+	{kainos_prierasas}
+	{permalink}
+/>

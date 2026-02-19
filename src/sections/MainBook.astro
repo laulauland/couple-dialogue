@@ -1,0 +1,90 @@
+---
+import CTA from "@components/CTA/CTA.astro";
+import { getBookPage } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+
+const id = lang === "en" ? "book" : "knyga";
+const book = await getBookPage();
+
+const imageUrl = book.imageUrl;
+const imageAltText = book.imageAltText;
+const imageMetadata = book.imageMetadata;
+const headingText = book.title;
+const headingBody = book.contentHtml;
+const ctaText = book.ctaText;
+const ctaUrl = book.ctaUrl;
+const width = imageMetadata?.width;
+const height = imageMetadata?.height;
+---
+
+<section>
+	<div class="book-wrapper">
+		<article class="grid-wrapper">
+			<div class="image-wrapper">
+				<img
+					src={imageUrl}
+					width={width}
+					height={height}
+					alt={imageAltText}
+					loading="lazy"
+					decoding="async"
+				/>
+			</div>
+			<div class="text-wrapper">
+				<h3>{headingText}</h3>
+				<div id={id}>&nbsp;</div>
+				<p>
+					<Fragment set:html={headingBody} />
+				</p>
+				<CTA ctaUrl={ctaUrl} ctaCopy={ctaText} />
+			</div>
+		</article>
+
+		<style>
+			section {
+				padding: 4em 0;
+				background-color: var(--color-background);
+			}
+
+			.book-wrapper {
+				max-width: 85%;
+				margin: auto;
+			}
+
+			.grid-wrapper {
+				display: grid;
+				gap: 1em;
+				align-items: center;
+			}
+
+			@media (min-width: 768px) {
+				.grid-wrapper {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			.image-wrapper {
+				display: flex;
+				justify-content: center;
+			}
+
+			img {
+				width: 100%;
+				max-width: 400px;
+				object-fit: cover;
+				display: block;
+				box-shadow: 0px 5px 10px 0px rgba(192, 110, 82, 0.5);
+			}
+
+			.text-wrapper {
+				max-width: 450px;
+			}
+
+			.text-wrapper > * {
+				margin: 1em 0;
+			}
+		</style>
+	</div>
+</section>

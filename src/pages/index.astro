@@ -1,0 +1,32 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import MainHeader from "@components/Header/MainHeader.astro";
+import MainHero from "@sections/MainHero.astro";
+import MainModel from "@sections/MainModel.astro";
+import MainServices from "@sections/MainServices.astro";
+import MainConsultants from "@sections/MainConsultants.astro";
+import MainBook from "@sections/MainBook.astro";
+import { getSiteConfig } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const lang = url.pathname.split("/")[1] === "en" ? "en" : "lt";
+const allConfig = await getSiteConfig();
+
+let title = allConfig.title;
+let description = allConfig.description;
+let permalink = "https://coupledialogue.com/";
+---
+
+<MainLayout
+	lang={lang}
+	title={title}
+	description={description}
+	permalink={permalink}
+>
+	<MainHeader />
+	<MainHero />
+	<MainModel />
+	<MainServices />
+	<MainConsultants />
+	<MainBook />
+</MainLayout>

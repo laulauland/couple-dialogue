@@ -1,0 +1,124 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import MainTalk from "@sections/MainTalk.astro";
+import MainContact from "@sections/MainContact.astro";
+import MainHeader from "@components/Header/MainHeader.astro";
+
+const { lang, name, imageAltText, imageUrl, imageMetadata, headline, bio, permalink } =
+	Astro.props;
+const title = name;
+const description = headline;
+const { width, height } = imageMetadata;
+---
+
+<BaseLayout {lang} {title} {description} {permalink}>
+	<MainHeader />
+	<section>
+		<div class="hero">
+			<div class="hero-image">
+				<img src={imageUrl} alt={imageAltText} width={width} height={height} decoding="async" />
+			</div>
+			<div class="hero-text">
+				<h1>{title}</h1>
+				<p>{headline}</p>
+			</div>
+		</div>
+		<article class="bio">
+			{
+				bio.map((section: any) => (
+					<>
+						<h4>{section.title}</h4>
+						<div>
+							<Fragment set:html={section.bodyHtml} />
+						</div>
+					</>
+				))
+			}
+		</article>
+	</section>
+	<MainTalk />
+	<MainContact />
+</BaseLayout>
+
+<script>
+	window.scrollTo(0, 0);
+</script>
+
+<style>
+	body {
+		background: var(--color-background-accent) !important;
+	}
+	section {
+		align-items: center;
+		padding: 2em 0;
+		max-width: 85%;
+		margin: auto;
+		display: grid;
+		gap: 1em;
+	}
+
+	.hero {
+		display: grid;
+		align-items: center;
+		gap: 4em;
+		margin: 0 0 4em 0;
+	}
+
+	.hero-image {
+		display: flex;
+		justify-content: center;
+	}
+
+	.hero-text {
+		display: flex;
+		align-items: center;
+		text-align: center;
+		flex-direction: column;
+	}
+
+	article {
+		display: grid;
+		gap: 1em;
+	}
+
+	article ul li {
+		list-style: disc;
+	}
+
+	article ul li > ul {
+		margin-left: 4em;
+		list-style: circle;
+	}
+
+	@media (min-width: 768px) {
+		.hero {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.hero-image {
+			justify-content: flex-end;
+		}
+
+		.hero-text {
+			grid-column: span 2;
+			align-items: flex-start;
+		}
+
+		article {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 4em;
+		}
+
+		article > div {
+			grid-column: span 2;
+		}
+
+		article > h2,
+		h3,
+		h4 {
+			display: flex;
+			justify-content: center;
+		}
+	}
+</style>

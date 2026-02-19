@@ -1,0 +1,35 @@
+---
+import ConsultantLayout from "@layouts/ConsultantLayout.astro";
+import { getConsultantPage, getConsultants } from "@lib/content";
+
+const url = new URL(Astro.request.url);
+const permalink = url.href;
+
+export async function getStaticPaths() {
+	const lang = "en";
+	const consultants = await getConsultants(lang);
+
+	return Promise.all(
+		consultants.map(async (consultant) => {
+			const page = await getConsultantPage(lang, consultant.slug);
+			return {
+				params: {
+					consultant: page.slug,
+				},
+				props: {
+					name: page.name?.[lang],
+					imageAltText: page.imageAltText,
+					imageUrl: page.imageUrl,
+					imageMetadata: page.imageMetadata,
+					headline: page.headline,
+					bio: page.sections,
+				},
+			};
+		}),
+	);
+}
+
+const { lang, name, imageAltText, imageUrl, imageMetadata, headline, bio } = Astro.props;
+---
+
+<ConsultantLayout {permalink} {lang} {name} {imageAltText} {imageUrl} {imageMetadata} {headline} {bio} />
