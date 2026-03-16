@@ -49,6 +49,16 @@ const book = defineCollection({
 	}),
 });
 
+const accordionSections = z.object({
+	title: z.string(),
+	items: z.array(
+		z.object({
+			title: z.string(),
+			body: z.string(),
+		}),
+	),
+});
+
 const services = defineCollection({
 	type: "content",
 	schema: z.object({
@@ -65,6 +75,7 @@ const services = defineCollection({
 			})
 			.nullable()
 			.optional(),
+		accordionSections: z.array(accordionSections).optional().default([]),
 	}),
 });
 

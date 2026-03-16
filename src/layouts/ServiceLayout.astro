@@ -4,9 +4,18 @@ import MainTalk from "@sections/MainTalk.astro";
 import MainContact from "@sections/MainContact.astro";
 import PricingTable from "@components/PricingTable.astro";
 import MainHeader from "@components/Header/MainHeader.astro";
+import AccordionGroup from "@components/AccordionGroup.astro";
 
-const { lang, title, description, permalink, content, kainos_prierasas, price } = Astro.props;
-const { service } = Astro.params;
+const {
+	lang,
+	title,
+	description,
+	permalink,
+	content,
+	kainos_prierasas,
+	price,
+	accordionSections = [],
+} = Astro.props;
 ---
 
 <BaseLayout {lang} {title} {description} {permalink}>
@@ -15,6 +24,14 @@ const { service } = Astro.params;
 		<section>
 			<h1>{title}</h1>
 			<Fragment set:html={content} />
+			{
+				accordionSections.map((accordionSection) => (
+					<AccordionGroup
+						title={accordionSection.title}
+						items={accordionSection.items}
+					/>
+				))
+			}
 			<Fragment set:html={kainos_prierasas} />
 			<PricingTable lang={lang} price={price} />
 		</section>

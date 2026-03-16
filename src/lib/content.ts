@@ -60,6 +60,17 @@ export async function getServicePage(lang: Language, slug: string) {
 		slug: page.data.path,
 		contentHtml: await renderMarkdownHtml(page.body),
 		priceBlurbHtml: await renderMarkdownHtml(page.data.priceBlurb),
+		accordionSections: await Promise.all(
+			page.data.accordionSections.map(async (section) => ({
+				...section,
+				items: await Promise.all(
+					section.items.map(async (item) => ({
+						...item,
+						bodyHtml: await renderMarkdownHtml(item.body),
+					})),
+				),
+			})),
+		),
 	};
 }
 

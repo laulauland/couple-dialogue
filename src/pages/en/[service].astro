@@ -21,6 +21,7 @@ export async function getStaticPaths() {
 					title: page.title,
 					description: page.truncatedBlurb,
 					content: page.contentHtml,
+					accordionSections: page.accordionSections,
 					kainos_prierasas: page.priceBlurbHtml,
 					price: page.price,
 				},
@@ -29,7 +30,7 @@ export async function getStaticPaths() {
 	);
 }
 
-const { lang, title, description, content, kainos_prierasas, price } = Astro.props;
+const { lang, title, description, content, accordionSections, kainos_prierasas, price } = Astro.props;
 ---
 
 <ServiceLayout
@@ -37,6 +38,7 @@ const { lang, title, description, content, kainos_prierasas, price } = Astro.pro
 	{title}
 	{description}
 	{content}
+	{accordionSections}
 	{price}
 	{kainos_prierasas}
 	{permalink}

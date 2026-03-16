@@ -1,0 +1,109 @@
+---
+interface AccordionItem {
+	title: string;
+	bodyHtml: string;
+}
+
+interface Props {
+	title: string;
+	items: AccordionItem[];
+}
+
+const { title, items } = Astro.props as Props;
+---
+
+<div class="accordion-group">
+	<h2>{title}</h2>
+	<div class="accordion-items">
+		{
+			items.map((item) => (
+				<details class="accordion-item">
+					<summary>
+						<span>{item.title}</span>
+						<span class="icon" aria-hidden="true"></span>
+					</summary>
+					<div class="content">
+						<Fragment set:html={item.bodyHtml} />
+					</div>
+				</details>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.accordion-group {
+		margin: 2.5em 0;
+	}
+
+	.accordion-group h2 {
+		margin-bottom: 0.75em;
+	}
+
+	.accordion-items {
+		border-top: 1px solid var(--color-background-primary);
+	}
+
+	.accordion-item {
+		border-bottom: 1px solid var(--color-background-primary);
+	}
+
+	summary {
+		list-style: none;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+		padding: 0.9em 0;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.icon {
+		flex-shrink: 0;
+		width: 1.2em;
+		height: 1.2em;
+		position: relative;
+	}
+
+	.icon::before,
+	.icon::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 0.75em;
+		height: 2px;
+		background: currentColor;
+		transform: translate(-50%, -50%);
+		transition: opacity var(--transition-duration) var(--transition-animation);
+	}
+
+	.icon::after {
+		transform: translate(-50%, -50%) rotate(90deg);
+	}
+
+	details[open] .icon::after {
+		opacity: 0;
+	}
+
+	.content {
+		padding: 0 0 1em;
+	}
+
+	.content :global(p:last-child) {
+		padding-bottom: 0;
+	}
+
+	.content :global(ul) {
+		padding-left: 1.2em;
+	}
+
+	.content :global(li) {
+		list-style: disc;
+	}
+</style>
