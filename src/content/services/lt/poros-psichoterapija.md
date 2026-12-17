@@ -7,8 +7,8 @@ truncatedBlurb: "Mes suteikiame profesionalią, konfidencialią ir jaukią aplin
 priceBlurb: |-
   ### Kainos
 price:
-  price_1: 140
-  price_2: 170
+  price_1: 150
+  price_2: 180
 accordionSections:
   - title: "Porų terapija gali padėti sprendžiant"
     items:
@@ -49,7 +49,7 @@ accordionSections:
           Nors „Couple Dialogue“ rekomenduoja pradėti bent **6 susitikimais**, tikri santykių pokyčiai paprastai vyksta palaipsniui per mėnesius, o kartais ir metus.
       - title: "Galite pasirinkti formatą"
         body: |-
-          Poros gali dirbti su vienu psichoterapeutu (**140 €/val.**) arba dviem psichoterapeutais vienu metu (**170 €/val.**), priklausomai nuo poreikio.
+          Poros gali dirbti su vienu psichoterapeutu (**150 €/val.**) arba dviem psichoterapeutais vienu metu (**180 €/val.**), priklausomai nuo poreikio.
       - title: "Tai galimybė sustoti ir pažvelgti iš šalies"
         body: |-
           Procesas padeda partneriams sustoti nuo kasdienybės ir pamatyti save bei santykį iš platesnės perspektyvos.

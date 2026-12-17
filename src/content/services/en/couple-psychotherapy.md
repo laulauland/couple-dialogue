@@ -7,8 +7,8 @@ truncatedBlurb: "We provide a professional, confidential and comfortable environ
 priceBlurb: |-
   ### Pricing
 price:
-  price_1: 140
-  price_2: 170
+  price_1: 150
+  price_2: 180
 accordionSections:
   - title: "Couple therapy can help with"
     items:
@@ -49,7 +49,7 @@ accordionSections:
           While Couple Dialogue recommends starting with at least **6 sessions**, meaningful relationship transformation usually unfolds gradually over months and sometimes years.
       - title: "You can choose your setup"
         body: |-
-          Couples can work with one psychotherapist (**€140/hour**) or with two psychotherapists simultaneously (**€170/hour**), depending on their needs.
+          Couples can work with one psychotherapist (**€150/hour**) or with two psychotherapists simultaneously (**€180/hour**), depending on their needs.
       - title: "It is a chance to step back"
         body: |-
           The process helps partners pause daily life and look at themselves and their relationship from the outside.
